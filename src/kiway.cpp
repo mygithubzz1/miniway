@@ -137,6 +137,11 @@ KIWAY_PLAYER* KIWAY::Player(FRAME_T aFrameType, bool doCreate, wxWindow* aParent
         }
 
         m_players[aFrameType] = player;
+        // 绑定关闭事件，提前注销，避免仅隐藏或延迟销毁导致复用旧指针
+        player->Bind(wxEVT_CLOSE_WINDOW, [this, player](wxCloseEvent& e) {
+            this->UnregisterPlayer(player);
+            e.Skip();
+        });
         // 绑定销毁事件，自动注销
         player->Bind(wxEVT_DESTROY, [this, player](wxWindowDestroyEvent& e) {
             this->UnregisterPlayer(player);
