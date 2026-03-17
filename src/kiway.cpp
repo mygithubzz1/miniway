@@ -12,7 +12,6 @@ KIWAY::~KIWAY() {
     for (auto& pair : m_kiface) {
         if (pair.second) {
             pair.second->OnKifaceEnd();
-            delete pair.second;
         }
     }
 
@@ -79,7 +78,6 @@ KIFACE* KIWAY::loadModule(FACE_T aFaceId) {
     // 初始化模块
     if (!kiface->OnKifaceStart(nullptr, m_ctl, this)) {
         std::cerr << "Module initialization failed: " << dllPath << std::endl;
-        delete kiface;
         dll.Unload();
         return nullptr;
     }

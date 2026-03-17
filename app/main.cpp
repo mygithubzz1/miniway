@@ -52,11 +52,10 @@ bool MyApp::OnInit() {
 }
 
 int MyApp::OnExit() {
-    // 清理 KIWAY
+    int rc = wxApp::OnExit();
     delete m_kiway;
-
     std::cout << "Application exiting..." << std::endl;
-    return wxApp::OnExit();
+    return rc;
 }
 
 MainWindow::MainWindow(KIWAY* kiway)
